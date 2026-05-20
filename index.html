@@ -3,58 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>কাঠুরি ফার্নিচার | প্রিমিয়াম কাঠের আসবাবপত্র</title>
+    <title>কাঠুরি ফার্নিচার | রাজকীয় ও আধুনিক কাঠের আসবাবপত্র</title>
     <style>
-        /* --- CSS ডিজাইন --- */
+        /* --- আধুনিক ও প্রিমিয়াম সিএসএস ডিজাইন --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #5c3a21; /* গভীর কাঠ কালার */
+            --accent-color: #dfb15b;  /* গোল্ডেন হাইলাইট */
+            --bg-light: #fcfbfa;      /* ছিমছাম ব্যাকগ্রাউন্ড */
+            --text-dark: #2d241e;     /* টেক্সট কালার */
         }
 
         body {
-            background-color: #fcfcfc;
-            color: #333;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
         }
 
         /* হেডার ও নেভিগেশন */
         header {
             background-color: #fff;
-            padding: 20px 10%;
+            padding: 15px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #8B5A2B; /* রাজকীয় কাঠ কালার */
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-color);
             text-decoration: none;
             letter-spacing: 1px;
         }
 
+        .logo-tag {
+            font-size: 11px;
+            color: var(--accent-color);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
         nav a {
             text-decoration: none;
-            color: #555;
-            margin-left: 20px;
-            font-weight: 500;
-            transition: color 0.3s;
+            color: #666;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
         nav a:hover {
-            color: #8B5A2B;
+            color: var(--primary-color);
         }
 
         /* হিরো বা ব্যানার সেকশন */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200') no-repeat center center/cover;
-            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200') no-repeat center center/cover;
+            height: 80vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -65,125 +86,240 @@
         }
 
         .hero h1 {
-            font-size: 45px;
+            font-size: 52px;
             margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
         }
 
         .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-            max-width: 600px;
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 650px;
+            font-weight: 300;
         }
 
         .btn {
-            background-color: #8B5A2B;
+            background-color: var(--primary-color);
             color: #fff;
-            padding: 12px 30px;
+            padding: 14px 35px;
             text-decoration: none;
             font-size: 16px;
-            border-radius: 5px;
+            border-radius: 30px;
             font-weight: bold;
-            transition: background 0.3s;
+            box-shadow: 0 4px 15px rgba(92, 58, 33, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
         }
 
         .btn:hover {
-            background-color: #6E4722;
+            background-color: transparent;
+            border-color: #fff;
+            transform: translateY(-2px);
         }
 
-        /* মেইন কন্টেইনার */
+        /* কন্টেইনার */
         .container {
             max-width: 1200px;
-            margin: 50px auto;
+            margin: 80px auto;
             padding: 0 20px;
         }
 
         .section-title {
             text-align: center;
-            font-size: 28px;
-            margin-bottom: 40px;
-            position: relative;
-            color: #222;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-weight: 700;
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 60px;
-            height: 3px;
-            background-color: #8B5A2B;
-            margin: 10px auto 0;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ক্যাটাগরি সেকশন */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background: #fff;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            background-color: var(--primary-color);
+            color: #fff;
         }
 
         /* প্রোডাক্ট গ্রিড */
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
         .product-card {
             background-color: #fff;
-            border-radius: 8px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .product-img-box {
+            position: relative;
+            overflow: hidden;
         }
 
         .product-img {
             width: 100%;
-            height: 250px;
+            height: 280px;
             object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
         }
 
         .product-info {
-            padding: 20px;
+            padding: 25px;
         }
 
         .product-title {
-            font-size: 18px;
+            font-size: 20px;
             margin-bottom: 10px;
-            color: #333;
+            color: var(--text-dark);
         }
 
         .product-price {
-            font-size: 16px;
-            font-weight: bold;
-            color: #8B5A2B;
-            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
         }
 
         .order-btn {
             display: block;
             text-align: center;
-            background-color: #333;
+            background-color: var(--text-dark);
             color: #fff;
-            padding: 10px;
+            padding: 12px;
             text-decoration: none;
-            border-radius: 4px;
-            font-size: 14px;
-            transition: background 0.3s;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
         .order-btn:hover {
-            background-color: #8B5A2B;
+            background-color: var(--primary-color);
+        }
+
+        /* আমাদের বৈশিষ্ট্য সেকশন */
+        .features-bg {
+            background-color: #f3eee9;
+            padding: 60px 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* রিভিউ ও শোরুম সেকশন */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        .info-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+        }
+
+        .review {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review:last-child {
+            border: none;
+        }
+
+        .stars {
+            color: var(--accent-color);
+            margin-bottom: 5px;
         }
 
         /* ফুটার */
         footer {
-            background-color: #222;
-            color: #fff;
+            background-color: #1e1713;
+            color: #b5a499;
             text-align: center;
-            padding: 20px;
-            margin-top: 50px;
+            padding: 30px;
             font-size: 14px;
+            border-top: 3px solid var(--accent-color);
         }
 
-        /* হোয়াটসঅ্যাপ চ্যাট বাটন */
+        /* হোয়াটসঅ্যাপ ফ্লোটিং বাটন */
         .whatsapp-float {
             position: fixed;
             bottom: 30px;
@@ -191,96 +327,155 @@
             background-color: #25d366;
             color: white;
             border-radius: 50px;
-            padding: 15px 25px;
+            padding: 15px 28px;
             font-size: 16px;
             font-weight: bold;
             text-decoration: none;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
             z-index: 1000;
             display: flex;
             align-items: center;
             gap: 10px;
+            transition: all 0.3s ease;
         }
 
         .whatsapp-float:hover {
             background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 36px; }
+            .info-section { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- হেডার সেকশন -->
     <header>
-        <a href="#" class="logo">কাঠুরি ফার্নিচার</a>
+        <div class="logo-area">
+            <a href="#" class="logo">কাঠুরি ফার্নিচার</a>
+            <span class="logo-tag">শৈল্পিক কাঠের ছোঁয়া</span>
+        </div>
         <nav>
             <a href="#">হোম</a>
-            <a href="#">সোফা</a>
-            <a href="#">বেড</a>
-            <a href="#">ডাইনিং</a>
-            <a href="#">যোগাযোগ</a>
+            <a href="#categories">ক্যাটাগরি</a>
+            <a href="#products">নতুন কালেকশন</a>
+            <a href="#about">আমাদের কথা</a>
         </nav>
     </header>
 
-    <!-- হিরো/ব্যানার সেকশন -->
     <section class="hero">
-        <h1>কাঠুরি ফার্নিচার</h1>
-        <p>খাঁটি কাঠের শৈল্পিক ছোঁয়া ও আধুনিক নকশায় তৈরি আপনার ঘরের সেরা আসবাবপত্র।</p>
-        <a href="#products" class="btn">আমাদের কালেকশন</a>
+        <h1>আপনার ঘরের আভিজাত্য</h1>
+        <p>শতভাগ খাঁটি সেগুন ও চিটাগাং গামারী কাঠের আধুনিক ও টেকসই ফার্নিচার নিয়ে এলো কাঠুরি ফার্নিচার।</p>
+        <a href="#products" class="btn">নতুন ডিজাইন দেখুন</a>
     </section>
 
-    <!-- প্রোডাক্ট সেকশন -->
+    <section class="container" id="categories" style="margin-top: 50px; margin-bottom: 50px;">
+        <h2 class="section-title">ক্যাটাগরি অনুযায়ী খুঁজুন</h2>
+        <div class="categories">
+            <a href="#products" class="category-card">🛋️ লিভিং রুম / সোফা</a>
+            <a href="#products" class="category-card">🛏️ বেডরুম / খাট</a>
+            <a href="#products" class="category-card">🪑 ডাইনিং টেবিল</a>
+            <a href="#products" class="category-card">🚪 আলমারি / ওয়ারড্রোব</a>
+        </div>
+    </section>
+
+    <div class="features-bg">
+        <div class="features">
+            <div class="feature-box">
+                <h3>🪵 ১০০% খাঁটি কাঠ</h3>
+                <p>আমরা কোনো রকম ভেজাল ছাড়া আসল সেগুন ও প্রসেসড কাঠ ব্যবহার করি।</p>
+            </div>
+            <div class="feature-box">
+                <h3>🛠️ ১৫ বছরের ওয়ারেন্টি</h3>
+                <p>আমাদের প্রতিটি ফার্নিচারের স্থায়িত্বের ওপর থাকছে দীর্ঘ ১৫ বছরের ওয়ারেন্টি।</p>
+            </div>
+            <div class="feature-box">
+                <h3>🚛 সুরক্ষিত ডেলিভারি</h3>
+                <p>অর্ডার করার পর সম্পূর্ণ সুরক্ষিতভাবে আপনার ঠিকানায় ফার্নিচার পৌঁছে দেওয়া হয়।</p>
+            </div>
+        </div>
+    </div>
+
     <main class="container" id="products">
-        <h2 class="section-title">আমাদের নতুন আসবাবপত্র</h2>
+        <h2 class="section-title">আমাদের বেস্ট-সেলিং আসবাবপত্র</h2>
         
         <div class="product-grid">
-            <!-- প্রোডাক্ট ১ -->
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=500" alt="Luxury Sofa" class="product-img">
+                <div class="product-img-box">
+                    <span class="tag">জনপ্রিয়</span>
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=500" alt="Sofa" class="product-img">
+                </div>
                 <div class="product-info">
-                    <h3 class="product-title">রাজকীয় লিভিং রুম সোফা</h3>
+                    <h3 class="product-title">রাজকীয় লিভিং রুম সোফা সেট</h3>
                     <p class="product-price">৳ ৪৫,০০০</p>
-                    <a href="#" class="order-btn" onclick="orderProduct('রাজকীয় লিভিং রুম সোফা')">অর্ডার করুন</a>
+                    <a href="#" class="order-btn" onclick="orderProduct('রাজকীয় লিভিং রুম সোফা সেট')">অর্ডার বা বুকিং করুন</a>
                 </div>
             </div>
 
-            <!-- প্রোডাক্ট ২ -->
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=500" alt="Wooden Bed" class="product-img">
+                <div class="product-img-box">
+                    <span class="tag">নতুন</span>
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=500" alt="Bed" class="product-img">
+                </div>
                 <div class="product-info">
-                    <h3 class="product-title">সেগুন কাঠের রাজকীয় ডাবল বেড</h3>
+                    <h3 class="product-title">সেগুন কাঠের লাক্সারি ডাবল বেড</h3>
                     <p class="product-price">৳ ৬৫,০০০</p>
-                    <a href="#" class="order-btn" onclick="orderProduct('সেগুন কাঠের রাজকীয় ডাবল বেড')">অর্ডার করুন</a>
+                    <a href="#" class="order-btn" onclick="orderProduct('সেগুন কাঠের লাক্সারি ডাবল বেড')">অর্ডার বা বুকিং করুন</a>
                 </div>
             </div>
 
-            <!-- প্রোডাক্ট ৩ -->
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?q=80&w=500" alt="Dining Table" class="product-img">
+                <div class="product-img-box">
+                    <span class="tag">১০% ছাড়</span>
+                    <img src="https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?q=80&w=500" alt="Dining" class="product-img">
+                </div>
                 <div class="product-info">
-                    <h3 class="product-title">আধুনিক ডাইনিং টেবিল সেট</h3>
+                    <h3 class="product-title">আধুনিক ডাইনিং টেবিল ও চেয়ার সেট</h3>
                     <p class="product-price">৳ ৩৮,৫০০</p>
-                    <a href="#" class="order-btn" onclick="orderProduct('আধুনিক ডাইনিং টেবিল সেট')">অর্ডার করুন</a>
+                    <a href="#" class="order-btn" onclick="orderProduct('আধুনিক ডাইনিং টেবিল সেট')">অর্ডার বা বুকিং করুন</a>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- ফুটার -->
+    <section class="container" id="about">
+        <div class="info-section">
+            <div class="info-box">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px;">कাস্টমারদের মতামত</h3>
+                <div class="review">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p><strong>কামরুল হাসান:</strong> "কাঠুরি ফার্নিচার থেকে খাট কিনেছিলাম। কাঠের কোয়ালিটি এবং ফিনিশিং এক কথায় অসাধারণ!"</p>
+                </div>
+                <div class="review">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p><strong>সানজিদা আক্তার:</strong> "তাদের সোফার ডিজাইনগুলো খুবই আধুনিক। ডেলিভারিও একদম সঠিক সময়ে পেয়েছি।"</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px;">আমাদের শোরুম ও যোগাযোগ</h3>
+                <p style="margin-bottom: 10px;">📍 <strong>প্রধান শোরুম:</strong> [এখানে আপনার শোরুমের ঠিকানা লিখুন]</p>
+                <p style="margin-bottom: 10px;">📞 <strong>হটলাইন:</strong> 01700-000000</p>
+                <p style="margin-bottom: 10px;">✉️ <strong>ইমেইল:</strong> info@kathurifurniture.com</p>
+                <p style="margin-top: 15px; font-size: 14px; color: #666;">আমাদের শোরুমে এসে কাঠের মান যাচাই করে অর্ডার করার জন্য আপনাকে স্বাগতম।</p>
+            </div>
+        </div>
+    </section>
+
     <footer>
         <p>&copy; 2026 কাঠুরি ফার্নিচার। সর্বস্বত্ব সংরক্ষিত।</p>
     </footer>
 
-    <!-- হোয়াটসঅ্যাপ ফ্লোটিং বাটন -->
-    <!-- '8801700000000' এর জায়গায় আপনার নিজের সচল মোবাইল নম্বরটি বসিয়ে দিন -->
     <a href="https://wa.me/8801700000000?text=হ্যালো%20কাঠুরি%20ফার্নিচার,%20আমি%20আপনাদের%20আসবাবপত্র%20সম্পর্কে%20জানতে%20চাই।" class="whatsapp-float" target="_blank">
-        💬 কাঠুরি ফার্নিচার-এর সাথে চ্যাট করুন
+        💬 হোয়াটসঅ্যাপে চ্যাট করুন
     </a>
 
-    <!-- --- JavaScript কোড --- -->
     <script>
-        // কাস্টম অ্যালার্ট ফাংশন
         function orderProduct(productName) {
-            alert(productName + " - টি পছন্দ করার জন্য ধন্যবাদ! কাঠুরি ফার্নিচার-এ অর্ডার কনফার্ম করতে নিচে ডানদিকের হোয়াটসঅ্যাপ বাটনে ক্লিক করুন।");
+            alert("ধন্যবাদ! '" + productName + "' সম্পর্কে বিস্তারিত জানতে এবং অর্ডার কনফার্ম করতে নিচের হোয়াটসঅ্যাপ বাটনে ক্লিক করে আমাদের মেসেজ দিন।");
         }
     </script>
 
